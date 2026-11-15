@@ -1,0 +1,36 @@
+#!/bin/bash
+
+# Check if an argument was provided
+if [ -z "$1" ]; then
+    echo "Usage: get <URL_or_Magnet_Link>"
+    exit 1
+fi
+
+TARGET="$1"
+DOWNLOAD_DIR="$HOME/Downloads"
+
+echo "🚀 Starting download with Aria2c..."
+echo "Destination: $DOWNLOAD_DIR"
+
+# Run aria2c with optimized settings:
+# -x16: up to 16 connections per server
+# -s16: split file into 16 parts
+# -k1M: minimum split size of 1MB
+aria2c \
+    --dir="$DOWNLOAD_DIR" \
+    --max-connection-per-server=16 \
+    --split=16 \
+    --min-split-size=1M \
+    --continue=true \
+    --summary-interval=5 \
+    "$TARGET"
+
+# Check if the download succeeded and send a native macOS notification
+if [ $? -eq 0 ]; then
+    osascript -e 'display notification "Your Aria2 download has finished successfully." with title "Download Complete" sound name "Glass"'
+    echo "✅ Download complete!"
+else
+    osascript -e 'display notification "Aria2 encountered an error during download." with title "Download Failed" sound name "Basso"'
+    echo "❌ Download failed."
+    exit 1
+fi

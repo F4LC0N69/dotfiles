@@ -21,7 +21,7 @@ sketchybar --bar \
 # label.color=0xffffffff
 # background.color=0x9924273a
 sketchybar --default \
-    background.color=0x66494d64 \
+    background.color=0x9924273a\
     background.corner_radius=5 \
     background.padding_right=5 \
     background.height=26 \

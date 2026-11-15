@@ -48,7 +48,11 @@ Plug 'junegunn/fzf', { 'do': { -> fzf#install() } } " Fuzzy finder binary
 Plug 'junegunn/fzf.vim'       " FZF Vim integration
 Plug 'catppuccin/vim', { 'as': 'catppuccin' } " Theme
 Plug 'sheerun/vim-polyglot'   " Language syntax support for standard Vim
-
+Plug 'prabirshrestha/vim-lsp'
+Plug 'mattn/vim-lsp-settings'
+Plug 'vim-airline/vim-airline'
+Plug 'prabirshrestha/asyncomplete.vim'
+Plug 'prabirshrestha/asyncomplete-lsp.vim'
 call plug#end()
 
 " === 4. Theme & Appearance ===

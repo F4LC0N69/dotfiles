@@ -24,20 +24,17 @@ zinit wait lucid for \
     zsh-users/zsh-completions \
  atload"!_zsh_autosuggest_start" \
     zsh-users/zsh-autosuggestions
-zinit light zsh-users/zsh-syntax-highlighting
-zinit ice wait lucid
-zinit light zsh-users/zsh-autosuggestions
-zinit light zsh-users/zsh-completions
+
 zinit load zsh-users/zsh-history-substring-search
 zinit light Aloxaf/fzf-tab
 zinit ice lucid nocompile
 zinit load MenkeTechnologies/zsh-cargo-completion
 
-#zinit snippets
+#oh-my-zsh-plugins
 zinit snippet OMZP::git
 zinit snippet OMZP::sudo
 zinit snippet OMZP::command-not-found
-zinit snippet OMZP::zoxide
+
 
 fpath+="$HOME/dotfiles/completions"
 
@@ -70,7 +67,6 @@ zstyle ':fzf-tab:*' use-fzf-default-opts yes #If something breaks this is probab
 #shell integrations
 eval "$(fzf --zsh)"
 eval "$(zoxide init zsh)"
-eval $(thefuck --alias)
 eval "$(fnm env --use-on-cd)"
 
 #Aliases
@@ -127,13 +123,19 @@ function y() {
 }
 
 function codesnap() {
+    if [ -z "$1" ]; then
+        echo "Error: No file specified. Usage: codesnap <path/to/file>"
+        return 1
+    fi
+
     local home="${HOME}"
     local timestamp=$(date "+%Y-%m-%d_%H-%M-%S")
     local output="${home}/Pictures/Codesnaps/snap_${timestamp}.png"
     local title=$(basename "$1")
-    
+
     mkdir -p "${home}/Pictures/Codesnaps"
-    
+
+    # Run silicon writing strictly to the file output (-o) without -c
     silicon "$1" \
         --font "CaskaydiaCove Nerd Font" \
         --theme "${home}/.config/bat/themes/catppuccin-mocha.tmtheme" \
@@ -141,11 +143,14 @@ function codesnap() {
         --window-title "$title" \
         --shadow-blur-radius 30 \
         --shadow-color "#00000070" \
-        --shadow-offset-y 10\
-        -o "$output" \
-        -c
-}
+        --shadow-offset-y 10 \
+        -o "$output"
 
+    # Manually pipe the saved image file into the macOS clipboard using AppleScript
+    osascript -e "set the clipboard to (read (POSIX file \"$output\") as JPEG picture)"
+    
+    echo "Saved to $output and copied to clipboard!"
+}
 #path setup
 path=(
   $path #Keep existing path entry
@@ -158,6 +163,9 @@ path=(
   $HOME/cmdline-tools/bin
   /opt/homebrew/opt/rustup/bin
   $HOME/.spicetify
+  $HOME/.config/emacs/bin
+  /usr/local/bin
+
   )
 
 # Remove non-existent and duplicate entries
