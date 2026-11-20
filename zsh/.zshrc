@@ -59,6 +59,8 @@ setopt interactivecomments
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
+set -o vi
+
 #Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' menu no
@@ -79,7 +81,7 @@ alias cls='pyroclear'
  
 alias upd='brew update'
 alias upg='brew upgrade'
-alias upgg='brew upgrade --greedy'
+alias upgg='update-all'
 alias i='brew install'
 alias c='pyroclear'
 alias clean='brew cleanup --prune=all'

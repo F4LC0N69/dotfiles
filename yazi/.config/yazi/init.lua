@@ -34,8 +34,8 @@ end, 500, Header.LEFT)
 
 require("full-border"):setup({
 	-- Available values: ui.Border.PLAIN, ui.Border.ROUNDED
-	type = ui.Border.ROUNDED,
+	set = "rounded",
 })
-require("smart-enter"):setup {
+require("smart-enter"):setup({
 	open_multi = true,
-}
+})
