@@ -1,8 +1,10 @@
-#!/bin/bash
+#!/usr/bin/env bash
+#
+# Description of the script.
 
 # Check if an argument was provided
 if [ -z "$1" ]; then
-    echo "Usage: get <URL_or_Magnet_Link>"
+    echo "Usage: torrent <URL_or_Magnet_Link>"
     exit 1
 fi
 

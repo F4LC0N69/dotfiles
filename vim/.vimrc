@@ -53,6 +53,7 @@ Plug 'mattn/vim-lsp-settings'
 Plug 'vim-airline/vim-airline'
 Plug 'prabirshrestha/asyncomplete.vim'
 Plug 'prabirshrestha/asyncomplete-lsp.vim'
+Plug 'preservim/nerdtree'
 call plug#end()
 
 " === 4. Theme & Appearance ===
@@ -60,6 +61,8 @@ call plug#end()
 " Ensure Catppuccin uses a solid background
 let g:catppuccin_flavour = "mocha"
 
+let g:airline#extensions#tabline#enabled = 1
+let g:airline#extensions#tabline#formatter = 'unique_tail'
 " Force Vim to draw the theme background color
 autocmd ColorScheme * highlight Normal guibg=#1e1e2e ctermbg=235
 
@@ -77,13 +80,15 @@ nnoremap <leader>fg :Rg<CR>
 " Save with Ctrl + S (Normal & Insert mode)
 nnoremap <C-s> :w<CR>
 inoremap <C-s> <Esc>:w<CR>a
+nnoremap <Tab> :bnext<CR>
+nnoremap <S-Tab> :bprev<CR>
 
 " Navigation shortcuts between splits (Ctrl + hjkl)
 nnoremap <C-h> <C-w>h
 nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
-
+nnoremap <C-n> :NERDTreeToggle<CR>
 " Remap Escape to jj
 inoremap jj <Esc>
 

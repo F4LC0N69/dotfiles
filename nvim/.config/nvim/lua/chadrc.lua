@@ -12,6 +12,16 @@ M.base46 = {
 	-- 	Comment = { italic = true },
 	-- 	["@comment"] = { italic = true },
 	-- },
+	hl_override = {
+		Comment = {
+			fg = "#bac2de",
+			italic = false,
+		},
+		["@comment"] = {
+			fg = "#bac2de",
+			italic = false,
+		},
+	},
 }
 
 M.nvdash = { load_on_startup = true }
@@ -20,5 +30,11 @@ M.nvdash = { load_on_startup = true }
 --          lazyload = false
 --      }
 --}
+M.ui = {
+	-- keep your existing theme or other ui settings here
+	statusline = {
+		separator_style = "round",
+	},
+}
 
 return M

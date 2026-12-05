@@ -59,7 +59,7 @@ setopt interactivecomments
 bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
-set -o vi
+# set -o vi
 
 #Completion styling
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
@@ -96,6 +96,7 @@ alias dots='cd $HOME/dotfiles'
 alias cn='cargo new'
 alias dx='$HOME/.cargo/bin/dx'
 alias m='musicdl'
+alias love='/Applications/love.app/Contents/MacOS/love'
 #copyfile refuses to work for some reason
 function copyfile {
   emulate -L zsh
@@ -153,6 +154,11 @@ function codesnap() {
     
     echo "Saved to $output and copied to clipboard!"
 }
+function linuxplease() {
+  local name="${1:-debian}"
+  limactl shell "$name"
+  limactl stop "$name"
+}
 #path setup
 path=(
   $path #Keep existing path entry
@@ -193,6 +199,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 ##export NVM_DIR="$HOME/.nvm"
 export EZA_CONFIG_DIR="$HOME/.config/eza"
 export EDITOR="nvim"
+export XDG_CONFIG_HOME="$HOME/.config"
 
 ##[ -s "/opt/homebrew/opt/nvm/nvm.sh" ] && \. "/opt/homebrew/opt/nvm/nvm.sh"  # This loads nvm
 ##[ -s "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm" ] && \. "/opt/homebrew/opt/nvm/etc/bash_completion.d/nvm"  # This loads nvm bash_completion
@@ -203,4 +210,3 @@ if [[ -o interactive ]] && [[ -z "$NVIM$TMUX" ]] && [[ $TERM_PROGRAM != "vscode"
 pokemon-go-colorscripts -r --no-title
 fi
 
-export PATH=$PATH:/Users/saxam/.spicetify

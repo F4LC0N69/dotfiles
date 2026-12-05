@@ -91,10 +91,11 @@
       "keyColor": "magenta"
     },
     {
-      "type": "command",
+      "type": "disk",
       "key": "  󱦟 OS Age ",
       "keyColor": "red",
-      "text": "birth=$(stat -f %B /var/db/receipts); current=$(date +%s); echo $(( (current - birth) / 86400 )) days"
+      "folders": "/",
+      "format": "{create-time:10} ({days} days)"
 
     },
     {
