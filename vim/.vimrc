@@ -91,6 +91,5 @@ nnoremap <C-l> <C-w>l
 nnoremap <C-n> :NERDTreeToggle<CR>
 " Remap Escape to jj
 inoremap jj <Esc>
-
 " Easy command mode
 nnoremap ; :

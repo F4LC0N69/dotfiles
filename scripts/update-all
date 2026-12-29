@@ -30,7 +30,7 @@ run_step() {
 
 # 1. Homebrew (Formulae, Casks, including zsh/tmux/neovim if brew-managed)
 if has brew; then
-  run_step "Homebrew" bash -c 'NONINTERACTIVE=1 HOMEBREW_NO_AUTO_UPDATE=1 brew update && brew upgrade && brew upgrade --cask && brew cleanup'
+  run_step "Homebrew" bash -c 'NONINTERACTIVE=1 HOMEBREW_NO_AUTO_UPDATE=1 brew update && brew upgrade --greedy -y && brew upgrade --cask && brew cleanup'
 fi
 
 # 2. Zsh & Zinit plugins
@@ -113,7 +113,7 @@ fi
 
 # 8. Vim plugins (supports vim-plug)
 if has vim && [ -f "$HOME/.vim/autoload/plug.vim" ]; then
-  run_step "Vim plugins (vim-plug)" vim +PlugUpgrade +PlugUpdate +qall
+  run_step "Vim plugins (vim-plug)" vim +Plugupgrade +Plugupdate +qall
 fi
 
 # 9. macOS Software Updates

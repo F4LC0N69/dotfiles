@@ -55,3 +55,6 @@ map("v", "<leader>ss", "<cmd>lua require'nvim-silicon'.shoot()<CR>", { desc = "C
 map("n", "<leader>ca", function()
 	vim.lsp.buf.code_action()
 end, { desc = "Code actions" })
+
+map("v", "K", ":m '<-2<CR>gv=gv", { silent = true, desc = "Move selection up" })
+map("v", "J", ":m '>+1<CR>gv=gv", { silent = true, desc = "Move selection down" })

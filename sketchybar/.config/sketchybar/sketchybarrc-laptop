@@ -126,6 +126,16 @@ sketchybar --add item volume right \
     script="$PLUGIN_SHARED_DIR/volume.sh" \
     --subscribe volume volume_change
 
+sketchybar --add item bongocat right \
+           --set bongocat \
+                 update_freq=1 \
+                 icon.drawing=off \
+                 label.drawing=off \
+                 background.padding_right=15 \
+                 background.drawing=on \
+                 background.image.scale=0.3 \
+                 script="$PLUGIN_DIR/bongocat.sh"
+
 # osascript -e 'quit app "Rectangle"'
 # open -a Rectangle
 

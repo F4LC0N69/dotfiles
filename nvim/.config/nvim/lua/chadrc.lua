@@ -33,7 +33,7 @@ M.nvdash = { load_on_startup = true }
 M.ui = {
 	-- keep your existing theme or other ui settings here
 	statusline = {
-		separator_style = "round",
+		separator_style = "arrow",
 	},
 }
 
