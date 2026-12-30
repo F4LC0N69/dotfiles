@@ -5,5 +5,5 @@ font-family = "CaskaydiaCove Nerd Font Mono"
 font-size = 20
 cursor-style = bar
 
-background-opacity = 0.95
+background-opacity = 0.75
 macos-titlebar-style = hidden

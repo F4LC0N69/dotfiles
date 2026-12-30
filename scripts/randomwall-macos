@@ -1,0 +1,55 @@
+#!/bin/bash
+# Usage: bash wallpaper-all.sh /path/to/picture.jpg   (macOS 14 Sonoma or newer)
+set -euo pipefail
+
+[ -f "${1:-}" ] || { echo "Usage: $0 /path/to/picture" >&2; exit 1; }
+IMG="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+STORE="$HOME/Library/Application Support/com.apple.wallpaper/Store/Index.plist"
+
+# 1. Set it on the current desktop, so macOS writes a valid entry itself
+before=$(stat -f %Fm "$STORE")
+osascript - "$IMG" <<'EOF'
+on run argv
+  tell application "System Events" to tell every desktop to set picture to (item 1 of argv)
+end run
+EOF
+# wait until macOS saves the file, 3 seconds at most
+for _ in {1..30}; do
+  [ "$(stat -f %Fm "$STORE")" != "$before" ] && break
+  sleep 0.1
+done
+sleep 0.2
+
+# 2. Back up the settings, then copy the newest entry everywhere
+cp "$STORE" "$STORE.bak"
+
+python3 - "$STORE" <<'EOF'
+import plistlib, sys, datetime
+
+path = sys.argv[1]
+with open(path, "rb") as f:
+    data = plistlib.load(f)
+
+def entries(node):
+    if isinstance(node, dict):
+        for key, value in node.items():
+            if key in ("Desktop", "Linked") and isinstance(value, dict) and "Content" in value:
+                yield value
+            else:
+                yield from entries(value)
+
+found = list(entries(data))
+if not found:
+    sys.exit("No wallpaper entries found; nothing changed.")
+
+newest = max(found, key=lambda e: e.get("LastSet", datetime.datetime.min))
+for entry in found:
+    entry["Content"] = newest["Content"]
+
+with open(path, "wb") as f:
+    plistlib.dump(data, f, fmt=plistlib.FMT_BINARY)
+print(f"Updated {len(found)} entries.")
+EOF
+
+# 3. Reload (it restarts automatically)
+killall WallpaperAgent

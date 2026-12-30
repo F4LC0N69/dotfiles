@@ -1,0 +1,26 @@
+#!/bin/bash
+# Usage: bash wallpaper-pick.sh [folder]   (default: ~/Pictures)
+for cmd in fzf kitten randomwall-macos; do
+  command -v "$cmd" >/dev/null || { echo "Missing: $cmd" >&2; exit 1; }
+done
+
+# HEIC is converted to a temporary JPEG, for preview only
+export TMP_PREVIEW="$(mktemp -d)"
+trap 'rm -rf "$TMP_PREVIEW"' EXIT
+
+preview='
+f={}
+case "$f" in
+  *.[hH][eE][iI][cC])
+    sips -s format jpeg -Z 1200 "$f" --out "$TMP_PREVIEW/p.jpg" >/dev/null && f="$TMP_PREVIEW/p.jpg" ;;
+esac
+kitten icat --clear --transfer-mode=memory --stdin=no --unicode-placeholder \
+  --place="${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0" "$f" |
+  sed "\$d" | sed "\$s/\$/$(printf "\033[m")/"
+'
+
+img=$(find "${1:-$HOME/walls-catppuccin-mocha}" -name '*.photoslibrary' -prune -o -type f \
+        \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.heic' \) -print0 |
+      SHELL=/bin/bash fzf --read0 --preview "$preview" --preview-window 'right,60%') || exit 0
+
+randomwall-macos "$img"

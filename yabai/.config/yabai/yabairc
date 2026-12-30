@@ -43,3 +43,5 @@ yabai -m rule --add label="Select file to save to" app="^Inkscape$" title="Selec
 yabai -m rule --add label="IINA" app="IINA" title=".*" manage=off
 yabai -m rule --add label="Pygame Windows" app="^python3" title=".*pygame.*" manage=off
 yabai -m rule --add label="Love2D Windows" app="^love" title=".*" manage=off
+# yabai -m rule --add app="^Ghostty$" manage=off grid=8:8:1:1:6:6
+yabai -m rule --add app="^Ghostty$" title="^wallpaper-picker$" manage=off sub-layer=above grid=8:8:1:1:6:6

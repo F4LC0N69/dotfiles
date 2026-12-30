@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Rofi-style wallpaper grid for kitty. Usage: wallpaper-grid.py [folder]"""
+
+import hashlib, json, os, select, shutil, subprocess, sys, termios, tty
+
+ROOT = os.path.expanduser(
+    sys.argv[1] if len(sys.argv) > 1 else "~/walls-catppuccin-mocha"
+)
+CACHE = os.path.expanduser("~/.cache/wallpaper-grid")
+EXTS = (".jpg", ".jpeg", ".png", ".heic")
+TW, TH = 30, 11  # tile size in cells, label included
+
+
+def scan():
+    out = []
+    for d, dirs, files in os.walk(ROOT):
+        dirs[:] = [x for x in dirs if not x.endswith(".photoslibrary")]
+        out += [
+            os.path.join(d, f)
+            for f in files
+            if f.lower().endswith(EXTS) and not f.startswith(".")
+        ]
+    return sorted(out, key=lambda p: os.path.basename(p).lower())
+
+
+def thumb(path):
+    key = "%s:%s" % (path, os.path.getmtime(path))
+    out = os.path.join(CACHE, hashlib.md5(key.encode()).hexdigest() + ".jpg")
+    if not os.path.exists(out):
+        subprocess.run(
+            ["sips", "-s", "format", "jpeg", "-Z", "480", path, "--out", out],
+            capture_output=True,
+        )
+    return out if os.path.exists(out) else path
+
+
+def focus():
+    # best effort: bring this window to the front with yabai
+    try:
+        ws = json.loads(subprocess.check_output(["yabai", "-m", "query", "--windows"]))
+        for w in ws:
+            if w["title"] == "wallpaper-picker":
+                subprocess.run(["yabai", "-m", "window", "--focus", str(w["id"])])
+    except (OSError, ValueError, subprocess.SubprocessError):
+        pass
+
+
+def put(x, y, text):
+    sys.stdout.write("\x1b[%d;%dH%s" % (y + 1, x + 1, text))
+
+
+def main():
+    os.makedirs(CACHE, exist_ok=True)
+    images = scan()
+    if not images:
+        input("No pictures in %s. Press Enter." % ROOT)
+        return None
+    query, sel, drawn = "", 0, None
+    fd = sys.stdin.fileno()
+    old = termios.tcgetattr(fd)
+    sys.stdout.write("\x1b[?1049h\x1b[?25l")
+    try:
+        tty.setraw(fd)
+        focus()
+        while True:
+            hits = [p for p in images if query.lower() in os.path.basename(p).lower()]
+            sel = max(0, min(sel, len(hits) - 1))
+            size = shutil.get_terminal_size()
+            cols = max(1, size.columns // TW)
+            per = cols * max(1, (size.lines - 2) // TH)
+            start = sel // per * per
+            page = hits[start : start + per]
+            left = max(0, (size.columns - cols * TW) // 2)
+            pos = [(left + i % cols * TW, 2 + i // cols * TH) for i in range(len(page))]
+            fresh = drawn != (page, size)
+            if fresh:
+                sys.stdout.write("\x1b_Ga=d,d=A\x1b\\\x1b[2J")
+            put(
+                left,
+                0,
+                "\x1b[2K\x1b[%d;%dH\x1b[1m Wallpaper ❯ \x1b[0m%s▏  %d/%d"
+                % (1, left + 1, query, len(hits), len(images)),
+            )
+            for i, (p, (x, y)) in enumerate(zip(page, pos)):
+                name = os.path.basename(p)[: TW - 4].center(TW - 2)
+                style = "\x1b[7;1m" if start + i == sel else ""
+                put(x + 1, y + TH - 1, style + name + "\x1b[0m")
+            sys.stdout.flush()
+            if fresh:
+                for p, (x, y) in zip(page, pos):
+                    subprocess.run(
+                        [
+                            "kitten",
+                            "icat",
+                            "--transfer-mode=memory",
+                            "--stdin=no",
+                            "--scale-up",
+                            "--place",
+                            "%dx%d@%dx%d" % (TW - 2, TH - 2, x + 1, y),
+                            thumb(p),
+                        ]
+                    )
+                    if select.select([fd], [], [], 0)[0]:
+                        break  # key pressed: handle it first
+                else:
+                    drawn = (page, size)
+            key = os.read(fd, 32)
+            if key in (b"\x1b", b"\x03"):
+                return None
+            if key in (b"\r", b"\n"):
+                if hits:
+                    return hits[sel]
+                continue
+            moves = {
+                b"\x1b[C": 1,
+                b"\x1b[D": -1,
+                b"\x1b[B": cols,
+                b"\x1b[A": -cols,
+                b"\t": 1,
+                b"\x1b[Z": -1,
+                b"\x0e": cols,
+                b"\x10": -cols,
+            }
+            if key in moves:
+                sel += moves[key]
+            elif key == b"\x7f":
+                query, sel = query[:-1], 0
+            elif not key.startswith(b"\x1b"):
+                text = key.decode(errors="ignore")
+                if text.isprintable():
+                    query, sel = query + text, 0
+    finally:
+        termios.tcsetattr(fd, termios.TCSADRAIN, old)
+        sys.stdout.write("\x1b_Ga=d,d=A\x1b\\\x1b[?25h\x1b[?1049l")
+        sys.stdout.flush()
+
+
+choice = main()
+if choice:
+    print("Setting wallpaper...")
+    if subprocess.run(["randomwall-macos", choice]).returncode:
+        input("Failed. Press Enter to close.")
