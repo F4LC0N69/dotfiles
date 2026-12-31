@@ -1,14 +1,14 @@
 # font_family Jetbrains Nerd Font   sike
-font_size 20 
+font_size 26 
 
 
 # BEGIN_KITTY_THEME
-# Rosé Pine Moon
+# Catppuccin-Mocha
 include current-theme.conf
 # END_KITTY_THEME
 
 # BEGIN_KITTY_FONTS
-font_family      family="CaskaydiaCove Nerd Font Mono"
+font_family      family="GohuFont 14 Nerd Font Mono"
 bold_font        auto
 italic_font      auto
 bold_italic_font auto
@@ -16,5 +16,5 @@ bold_italic_font auto
 
 hide_window_decorations yes
 disable_ligatures   never
-background_opacity 1.0
+background_opacity 0.8
 background_blur 150

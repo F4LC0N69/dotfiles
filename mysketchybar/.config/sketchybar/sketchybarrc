@@ -1,0 +1,94 @@
+#!/usr/bin/env zsh
+
+# Catppuccin Mocha (0xAARRGGBB)
+BASE="0xee1e1e2e"       # Slightly translucent base
+SURFACE0="0xff313244"
+TEXT="0xffcdd6f4"
+SUBTEXT0="0xffa6adc8"
+MAUVE="0xffcba6f7"
+BLUE="0xff89b4fa"
+GREEN="0xffa6e3a1"
+YELLOW="0xfff9e2af"
+PEACH="0xfffab387"
+RED="0xfff38ba8"
+TRANSPARENT="0x00000000"
+
+FONT="GohuFont uni14 Nerd Font Propo"
+PLUGIN_DIR="$HOME/.config/sketchybar/plugins"
+
+# Bar
+sketchybar --bar \
+  position=top \
+  height=28 \
+  color="$BASE" \
+  margin=0 \
+  sticky=on \
+  padding_left=12 \
+  padding_right=12 \
+  notch_width=188 \
+  display=main
+
+# Defaults (Strict Regular:14.0 to lock GohuFont to its native pixel grid)
+sketchybar --default \
+  updates=when_shown \
+  icon.font="$FONT:Regular:22.0" \
+  icon.color="$TEXT" \
+  icon.padding_left=6 \
+  icon.padding_right=4 \
+  label.font="$FONT:Regular:22.0" \
+  label.color="$TEXT" \
+  label.padding_left=2 \
+  label.padding_right=6 \
+  background.color="$TRANSPARENT" \
+  background.corner_radius=0 \
+  background.height=22
+
+# --- Left: Spaces (1-5) ---
+for sid in 1 2 3 4 5 6 7 8; do
+  sketchybar --add space space.$sid left \
+    --set space.$sid \
+      space=$sid \
+      icon="$sid" \
+      icon.padding_left=8 \
+      icon.padding_right=8 \
+      icon.color="$SUBTEXT0" \
+      label.drawing=off \
+      background.color="$TRANSPARENT" \
+      background.height=20 \
+      background.corner_radius=0 \
+      script="$PLUGIN_DIR/space.sh" \
+      click_script="yabai -m space --focus $sid"
+done
+
+# --- Right: Clock, Battery, Volume ---
+sketchybar --add item clock right \
+  --set clock \
+    padding_left=8 \
+    update_freq=1 \
+    icon="󰥔" \
+    icon.color="$BLUE" \
+    script="$PLUGIN_DIR/clock.sh"
+
+sketchybar --add item battery right \
+  --set battery \
+    padding_left=8 \
+    update_freq=30 \
+    icon.color="$GREEN" \
+    script="$PLUGIN_DIR/battery.sh" \
+  --subscribe battery system_woke power_source_change
+
+sketchybar --add item volume right \
+  --set volume \
+    padding_left=8 \
+    icon.color="$PEACH" \
+    script="$PLUGIN_DIR/volume.sh" \
+  --subscribe volume volume_change
+sketchybar --add item load right \
+  --set load \
+    padding_left=8 \
+    update_freq=5 \
+    icon="󰻠" \
+    icon.color="$GREEN" \
+    script="$PLUGIN_DIR/load.sh"
+
+sketchybar --update

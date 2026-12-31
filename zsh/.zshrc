@@ -98,6 +98,7 @@ alias cn='cargo new'
 alias dx='$HOME/.cargo/bin/dx'
 alias m='musicdl'
 alias love='/Applications/love.app/Contents/MacOS/love'
+alias bs='brewselect'
 #copyfile refuses to work for some reason
 function copyfile {
   emulate -L zsh
@@ -207,7 +208,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 
 chpwd() ls
 ##pokemon-go-colorscripts on terminal startup
-if [[ -o interactive ]] && [[ -z "$NVIM$TMUX" ]] && [[ $TERM_PROGRAM != "vscode" ]]; then
+if [[ -o interactive ]] && [[ -z "$NVIM$TMUX" ]] && [[ $TERM_PROGRAM != "ghostty" ]] && [[ $TERM_PROGRAM != "vscode" ]]; then
 pokemon-go-colorscripts -r --no-title
 fi
 

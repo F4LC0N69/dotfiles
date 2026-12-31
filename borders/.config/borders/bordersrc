@@ -1,11 +1,12 @@
 #!/bin/bash
 
 options=(
-	style=round
-	width=8.0
-	hidpi=off
-	active_color=0xfff38ba8
-	inactive_color=0xff414550
+  style=round          # swap to "square" for the pixel look
+  width=3.5
+  hidpi=on
+  order=above
+  active_color=0xffcba6f7   # Catppuccin Mauve (matches SketchyBar)
+  inactive_color=0xff45475a # Catppuccin Surface1
 )
 
 borders "${options[@]}"

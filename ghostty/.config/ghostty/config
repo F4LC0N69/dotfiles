@@ -1,6 +1,6 @@
 theme = Catppuccin Mocha
 
-font-family = "CaskaydiaCove Nerd Font Mono"
+font-family = "GohuFont uni14 Nerd Font Mono"
 #font-family = "JetBrainsMonoNL Nerd Font Mono"
 font-size = 20
 cursor-style = bar
