@@ -1,0 +1,35 @@
+[user]
+	name = F4LC0N69
+	email = 174566069+F4LC0N69@users.noreply.github.com
+	useConfigOnly = true
+
+[init]
+	defaultBranch = main
+
+[core]
+	editor = nvim
+	pager = less -FRX
+	autocrlf = input
+
+[pull]
+	rebase = true
+
+[push]
+	autoSetupRemote = true
+
+[fetch]
+	prune = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = default
+
+[merge]
+	conflictstyle = zdiff3
+
+[rerere]
+	enabled = true
+
+[color]
+	ui = auto
+
